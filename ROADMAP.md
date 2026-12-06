@@ -95,3 +95,6 @@ unchecked item, finish it, update this file, commit.
   the first commit (an old deploy run was re-run in the Actions tab); fixed by pushing a new
   commit. Lesson: in Actions, only ever re-run the NEWEST "Deploy to GitHub Pages" run.
   Next: more Delhi hospitals (6 of 25–40), helplines page, saved pages/offline.
+- 2026-12-06 — Added an Updates section (/updates, posts in src/content/posts/) and the first
+  post, "Hausla is open". Netlify build support (netlify.toml, SITE_BASE/SITE_URL) came from
+  another session on 2026-11-28; GitHub Pages still builds with the /hausla default.

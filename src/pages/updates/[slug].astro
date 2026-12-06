@@ -1,0 +1,33 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { post: p } }));
+}
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+const fmt = (dt: Date) => dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title={d.title} description={d.summary}>
+  <article class="container page">
+    <header class="head stack">
+      <p class="eyebrow"><a href={url('/updates')}>Updates</a></p>
+      <h1>{d.title}</h1>
+      <p class="small muted"><time datetime={d.date.toISOString().slice(0, 10)}>{fmt(d.date)}</time> · {d.author}</p>
+    </header>
+    <div class="prose"><Content /></div>
+    <p class="back"><a href={url('/updates')}>← All updates</a></p>
+  </article>
+</Base>
+
+<style>
+  .page { padding-block: var(--s8) var(--s6); }
+  .head { --stack: var(--s3); max-width: 46rem; margin-bottom: var(--s6); }
+  .head .eyebrow a { color: inherit; text-decoration: none; }
+  .back { margin-top: var(--s7); font-weight: 600; }
+</style>

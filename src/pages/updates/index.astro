@@ -1,0 +1,41 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+<Base title="Updates" description="News about Hausla: what's new, what we're working on, and how you can help.">
+  <div class="container page">
+    <header class="head stack">
+      <p class="eyebrow">Updates</p>
+      <h1>What's new at Hausla</h1>
+      <p class="lede">What we've added, what we're working on, and where we need help.</p>
+    </header>
+    <ol class="posts" role="list">
+      {posts.map((p) => (
+        <li class="card">
+          <p class="date small"><time datetime={p.data.date.toISOString().slice(0, 10)}>{fmt(p.data.date)}</time></p>
+          <h2><a href={url(`/updates/${p.id}`)}>{p.data.title}</a></h2>
+          <p class="sum">{p.data.summary}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--s8) var(--s6); max-width: 52rem; }
+  .head { --stack: var(--s4); margin-bottom: var(--s6); }
+  .posts { list-style: none; padding: 0; display: grid; gap: var(--s4); }
+  .posts li { position: relative; display: grid; gap: var(--s2); max-width: none; }
+  .posts li:hover { border-color: var(--primary); }
+  .date { color: var(--muted); }
+  h2 { font-size: var(--text-xl); }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+  li:has(a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+  h2 a:focus-visible { outline: none; }
+  .sum { color: var(--ink-soft); }
+</style>
